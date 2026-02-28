@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bisutería Elegancia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #d4af37;
+            --primary-dark: #b8941f;
+            --secondary: #2c2c2c;
+            --bg: #faf8f5;
+            --card-bg: #ffffff;
+            --text: #333;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-hover: 0 8px 30px rgba(0,0,0,0.15);
+            --danger: #e74c3c;
+            --success: #27ae60;
+            --info: #3498db;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--secondary) 0%, #1a1a1a 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: var(--primary);
+        }
+
+        .logo span {
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* Carrito Icono */
+        .cart-icon {
+            position: relative;
+            background: var(--primary);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .user-info {
+            display: none;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-badge {
+            background: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Navegación */
+        .seller-nav {
+            display: none;
+            background: var(--primary);
+            padding: 0.8rem 0;
+            position: sticky;
+            top: 70px;
+            z-index: 99;
+        }
+
+        .seller-nav-content {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 0.6rem 1.5rem;
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* Controles */
+        .controls {
+            background: white;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 70px;
+            z-index: 98;
+            box-shadow: var(--shadow);
+        }
+
+        .seller-mode .controls {
+            top: 130px;
+        }
+
+        .controls-content {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 200px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.7rem 1rem 0.7rem 2.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            font-size: 0.95rem;
+        }
+
+        .search-box::before {
+            content: "🔍";
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .filter-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            padding: 0.4rem 1rem;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+        }
+
+        .tag:hover, .tag.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Catálogo Detal - Solo Imagen y Precio + Carrito */
+        .catalog-detal {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.5rem;
+            padding: 2rem 0;
+        }
+
+        .card-detal {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .card-detal:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card-detal img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-detal-footer {
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+        }
+
+        .price-detal {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .btn-add-cart {
+            background: var(--success);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-add-cart:hover {
+            transform: scale(1.1);
+            background: #229954;
+        }
+
+        /* Catálogo Mayorista - Solo Imagen y Precio + Carrito */
+        .catalog-mayor {
+            display: none;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.5rem;
+            padding: 2rem 0;
+        }
+
+        .card-mayor {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .card-mayor:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .card-mayor img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .badge-mayor {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--primary);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .card-mayor-footer {
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+        }
+
+        .price-mayor {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--info);
+        }
+
+        /* Catálogo Bodega - Solo Admin puede editar */
+        .catalog-bodega {
+            display: none;
+            padding: 2rem 0;
+        }
+
+        .bodega-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .bodega-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card-bodega {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 2px solid #e0e0e0;
+        }
+
+        .card-bodega img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .ref-number {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-bodega h4 {
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+            font-size: 1.1rem;
+        }
+
+        .bodega-desc {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+            font-size: 0.95rem;
+        }
+
+        .price-row:last-child {
+            border-bottom: none;
+        }
+
+        .price-row input {
+            width: 100px;
+            padding: 0.3rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            text-align: right;
+        }
+
+        .bodega-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-small {
+            flex: 1;
+            padding: 0.6rem;
+            font-size: 0.8rem;
+        }
+
+        /* Modal Carrito */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            max-width: 500px;
+            height: 100%;
+            background: white;
+            z-index: 3000;
+            box-shadow: -5px 0 30px rgba(0,0,0,0.2);
+            flex-direction: column;
+        }
+
+        .cart-header {
+            background: var(--secondary);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+        }
+
+        .cart-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .cart-item-price {
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .qty-btn {
+            width: 30px;
+            height: 30px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .cart-footer {
+            padding: 1.5rem;
+            border-top: 2px solid #eee;
+            background: #f9f9f9;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            padding: 1rem;
+            background: var(--success);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-checkout:hover {
+            background: #229954;
+            transform: translateY(-2px);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #999;
+        }
+
+        /* Modal Login */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 450px;
+            width: 100%;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .login-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #eee;
+        }
+
+        .login-tab {
+            flex: 1;
+            padding: 0.8rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+            border-bottom: 3px solid transparent;
+        }
+
+        .login-tab.active {
+            color: var(--primary-dark);
+            border-bottom-color: var(--primary);
+        }
+
+        .login-form {
+            display: none;
+        }
+
+        .login-form.active {
+            display: block;
+        }
+
+        .input-group {
+            margin-bottom: 1rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+
+        /* Modal Agregar Referencia */
+        .form-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--secondary);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 0.95rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .preview-calc {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            text-align: center;
+        }
+
+        .preview-item div:first-child {
+            font-size: 0.75rem;
+            color: #666;
+        }
+
+        .preview-item div:last-child {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        /* Panel Admin */
+        .admin-section {
+            display: none;
+            padding: 2rem 0;
+        }
+
+        .admin-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+        }
+
+        .admin-card h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .user-list {
+            margin-top: 1rem;
+        }
+
+        .user-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+        }
+
+        .role-badge {
+            font-size: 0.7rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .role-admin {
+            background: var(--danger);
+            color: white;
+        }
+
+        .role-seller {
+            background: var(--info);
+            color: white;
+        }
+
+        .floating-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            display: none;
+            z-index: 97;
+            transition: all 0.3s;
+        }
+
+        .floating-btn:hover {
+            transform: scale(1.1) rotate(90deg);
+        }
+
+        .view-indicator {
+            text-align: center;
+            padding: 0.8rem;
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border-radius: 10px;
+            display: none;
+        }
+
+        body.seller-mode .seller-nav {
+            display: block;
+        }
+
+        body.seller-mode .view-indicator {
+            display: block;
+        }
+
+        body.seller-mode .user-info {
+            display: flex;
+        }
+
+        @media (max-width: 768px) {
+            .catalog-detal, .catalog-mayor, .bodega-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+            
+            .cart-modal {
+                max-width: 100%;
+            }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Bisutería <span>Elegancia</span></div>
+                
+                <div class="header-actions">
+                    <button class="cart-icon" onclick="toggleCart()">
+                        🛒
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                    
+                    <div class="user-info">
+                        <span class="user-badge" id="userBadge">Admin</span>
+                        <button class="btn btn-secondary" onclick="logout()" style="padding: 0.5rem 1rem;">Salir</button>
+                    </div>
+                    
+                    <button class="btn btn-secondary" onclick="showLogin()" id="loginBtn" style="padding: 0.5rem 1.5rem;">
+                        Acceso Vendedores
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navegación Vendedores -->
+    <div class="seller-nav">
+        <div class="container">
+            <div class="seller-nav-content">
+                <button class="nav-btn active" onclick="switchView('detal')">🛍️ Detal</button>
+                <button class="nav-btn" onclick="switchView('mayor')">📦 Mayorista</button>
+                <button class="nav-btn" onclick="switchView('bodega')">⚙️ Bodega</button>
+                <button class="nav-btn admin-only" onclick="switchView('admin')" style="display: none; background: var(--danger); border-color: var(--danger);">
+                    👑 Admin
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Controles -->
+    <div class="controls">
+        <div class="container">
+            <div class="controls-content">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Buscar productos..." onkeyup="filterProducts()">
+                </div>
+                <div class="filter-tags">
+                    <button class="tag active" onclick="filterCategory('todos', this)">Todos</button>
+                    <button class="tag" onclick="filterCategory('collares', this)">Collares</button>
+                    <button class="tag" onclick="filterCategory('aretes', this)">Aretes</button>
+                    <button class="tag" onclick="filterCategory('pulseras', this)">Pulseras</button>
+                    <button class="tag" onclick="filterCategory('anillos', this)">Anillos</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="view-indicator" id="viewIndicator">🛍️ Catálogo al Detal</div>
+
+        <!-- Catálogo Detal -->
+        <div id="catalogDetal" class="catalog-detal"></div>
+
+        <!-- Catálogo Mayorista -->
+        <div id="catalogMayor" class="catalog-mayor"></div>
+
+        <!-- Catálogo Bodega -->
+        <div id="catalogBodega" class="catalog-bodega">
+            <div class="bodega-header">
+                <div>
+                    <h2>Gestión de Bodega</h2>
+                    <p style="color: #666; margin-top: 0.3rem;">Solo el administrador puede modificar precios y referencias</p>
+                </div>
+                <div style="background: var(--primary); color: white; padding: 0.5rem 1.5rem; border-radius: 25px; font-weight: 600;">
+                    <span id="refCount">0</span> referencias
+                </div>
+            </div>
+            <div class="bodega-grid" id="bodegaGrid"></div>
+        </div>
+
+        <!-- Panel Admin -->
+        <div id="adminPanel" class="admin-section">
+            <div class="admin-card">
+                <h3>👥 Gestión de Vendedores</h3>
+                <div style="display: grid; gap: 0.5rem; margin-bottom: 1rem;">
+                    <input type="text" id="newSellerUser" placeholder="Usuario nuevo vendedor" style="padding: 0.8rem; border: 2px solid #ddd; border-radius: 10px;">
+                    <input type="password" id="newSellerPass" placeholder="Contraseña" style="padding: 0.8rem; border: 2px solid #ddd; border-radius: 10px;">
+                    <button class="btn btn-success" onclick="addSeller()" style="width: fit-content;">➕ Agregar Vendedor</button>
+                </div>
+                <div class="user-list" id="sellersList"></div>
+            </div>
+
+            <div class="admin-card">
+                <h3>🔐 Cambiar Contraseña Admin</h3>
+                <div style="display: grid; gap: 0.5rem; max-width: 400px;">
+                    <input type="password" id="currentAdminPass" placeholder="Contraseña actual" style="padding: 0.8rem; border: 2px solid #ddd; border-radius: 10px;">
+                    <input type="password" id="newAdminPass" placeholder="Nueva contraseña" style="padding: 0.8rem; border: 2px solid #ddd; border-radius: 10px;">
+                    <input type="password" id="confirmAdminPass" placeholder="Confirmar nueva contraseña" style="padding: 0.8rem; border: 2px solid #ddd; border-radius: 10px;">
+                    <button class="btn btn-primary" onclick="changeAdminPass()" style="width: fit-content;">🔄 Actualizar</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Carrito -->
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-header">
+            <h2>🛒 Tu Carrito</h2>
+            <button onclick="toggleCart()" style="background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer;">✕</button>
+        </div>
+        <div class="cart-body" id="cartBody">
+            <div class="empty-cart">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">🛒</div>
+                <h3>Tu carrito está vacío</h3>
+                <p>Agrega productos para comenzar tu compra</p>
+            </div>
+        </div>
+        <div class="cart-footer" id="cartFooter" style="display: none;">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="btn-checkout" onclick="checkout()">Finalizar Compra →</button>
+        </div>
+    </div>
+
+    <!-- Modal Login -->
+    <div id="loginModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeLogin()">×</button>
+            <h2 style="margin-bottom: 1.5rem; text-align: center;">🔐 Acceso al Sistema</h2>
+            
+            <div class="login-tabs">
+                <button class="login-tab active" onclick="switchLoginTab('seller')">👤 Vendedor</button>
+                <button class="login-tab" onclick="switchLoginTab('admin')">👑 Administrador</button>
+            </div>
+
+            <form id="loginSeller" class="login-form active" onsubmit="event.preventDefault(); login('seller');">
+                <div class="input-group">
+                    <label>Usuario</label>
+                    <input type="text" id="sellerUser" placeholder="Nombre de usuario">
+                </div>
+                <div class="input-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="sellerPass" placeholder="Contraseña">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Ingresar como Vendedor</button>
+            </form>
+
+            <form id="loginAdmin" class="login-form" onsubmit="event.preventDefault(); login('admin');">
+                <div class="input-group">
+                    <label>Usuario Admin</label>
+                    <input type="text" value="admin" readonly style="background: #f0f0f0;">
+                </div>
+                <div class="input-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="adminPass" placeholder="Contraseña admin">
+                </div>
+                <button type="submit" class="btn btn-danger" style="width: 100%;">Ingresar como Admin</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Agregar Referencia -->
+    <div id="addModal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 600px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h2>➕ Nueva Referencia</h2>
+                <button class="close-modal" onclick="closeAddModal()">×</button>
+            </div>
+            
+            <form onsubmit="event.preventDefault(); saveNewReference();">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Nombre *</label>
+                        <input type="text" id="refName" required placeholder="Ej: Collar Perlas Elegant">
+                    </div>
+                    <div class="form-group">
+                        <label>Categoría *</label>
+                        <select id="refCategory" required>
+                            <option value="collares">Collares</option>
+                            <option value="aretes">Aretes</option>
+                            <option value="pulseras">Pulseras</option>
+                            <option value="anillos">Anillos</option>
+                            <option value="sets">Sets</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label>URL Imagen *</label>
+                        <input type="url" id="refImage" required placeholder="https://...">
+                    </div>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label>Descripción</label>
+                        <textarea id="refDesc" placeholder="Detalles del producto..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Precio Bodega *</label>
+                        <input type="number" id="refPrice" step="0.01" required placeholder="0.00" oninput="updateRefPreview()">
+                    </div>
+                </div>
+
+                <div class="preview-calc">
+                    <div class="preview-item">
+                        <div>Bodega</div>
+                        <div style="color: var(--danger);">$<span id="prevBodega">0.00</span></div>
+                    </div>
+                    <div class="preview-item">
+                        <div>Mayorista (+20%)</div>
+                        <div style="color: var(--info);">$<span id="prevMayor">0.00</span></div>
+                    </div>
+                    <div class="preview-item">
+                        <div>Detal (+100%)</div>
+                        <div style="color: var(--success);">$<span id="prevDetal">0.00</span></div>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1rem;">
+                    <button type="button" class="btn btn-secondary" onclick="closeAddModal()" style="flex: 1;">Cancelar</button>
+                    <button type="submit" class="btn btn-success" style="flex: 1;">💾 Guardar Referencia</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Botón Flotante Agregar (solo Admin en Bodega) -->
+    <button class="floating-btn" onclick="openAddModal()" id="fabAdd" title="Agregar Referencia">+</button>
+
+    <script>
+        // Sistema de Usuarios
+        let users = {
+            admin: { username: 'admin', password: 'admin2024', role: 'admin' },
+            sellers: [
+                { username: 'vendedor1', password: 'vendedor123', role: 'seller' }
+            ]
+        };
+
+        // Productos
+        let products = [
+            {
+                id: 1,
+                name: "Collar Dorado Elegante",
+                category: "collares",
+                description: "Collar bañado en oro de 18k con diseño exclusivo",
+                image: "https://images.unsplash.com/photo-1599643478518-17488fbbcd75?w=400",
+                priceBodega: 25.00
+            },
+            {
+                id: 2,
+                name: "Aretes Perla Natural",
+                category: "aretes",
+                description: "Perlas cultivadas con broche de plata 925",
+                image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400",
+                priceBodega: 15.00
+            },
+            {
+                id: 3,
+                name: "Pulsera Bohemia",
+                category: "pulseras",
+                description: "Diseño artesanal con cuentas de colores naturales",
+                image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=400",
+                priceBodega: 12.00
+            }
+        ];
+
+        // Estado
+        let currentUser = null;
+        let currentView = 'detal';
+        let currentCategory = 'todos';
+        let cart = [];
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', () => {
+            renderAll();
+            updateCartUI();
+        });
+
+        function renderAll() {
+            renderDetal();
+            renderMayor();
+            renderBodega();
+            if (currentUser?.role === 'admin') renderSellersList();
+        }
+
+        function getFilteredProducts() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            return products.filter(p => {
+                const matchSearch = p.name.toLowerCase().includes(search) || 
+                                  String(p.id).includes(search);
+                const matchCategory = currentCategory === 'todos' || p.category === currentCategory;
+                return matchSearch && matchCategory;
+            });
+        }
+
+        // Render Catálogo Detal - Solo Imagen, Precio y Carrito
+        function renderDetal() {
+            const grid = document.getElementById('catalogDetal');
+            const filtered = getFilteredProducts();
+            
+            grid.innerHTML = filtered.map(p => {
+                const priceDetal = (p.priceBodega * 2).toFixed(2);
+                return `
+                    <div class="card-detal">
+                        <img src="${p.image}" alt="" onerror="this.src='https://via.placeholder.com/400x400/d4af37/ffffff?text=✨'">
+                        <div class="card-detal-footer">
+                            <span class="price-detal">$${priceDetal}</span>
+                            <button class="btn-add-cart" onclick="addToCart(${p.id}, 'detal')" title="Agregar al carrito">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Render Catálogo Mayorista - Solo Imagen, Precio y Carrito (Sin nombre)
+        function renderMayor() {
+            const grid = document.getElementById('catalogMayor');
+            const filtered = getFilteredProducts();
+            
+            grid.innerHTML = filtered.map(p => {
+                const priceMayor = (p.priceBodega * 1.2).toFixed(2);
+                return `
+                    <div class="card-mayor">
+                        <span class="badge-mayor">MAYOR</span>
+                        <img src="${p.image}" alt="" onerror="this.src='https://via.placeholder.com/400x400/d4af37/ffffff?text=✨'">
+                        <div class="card-mayor-footer">
+                            <span class="price-mayor">$${priceMayor}</span>
+                            <button class="btn-add-cart" onclick="addToCart(${p.id}, 'mayor')" title="Agregar al carrito" style="background: var(--info);">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Render Catálogo Bodega - Imagen, Descripción, Precios (Solo Admin edita)
+        function renderBodega() {
+            const grid = document.getElementById('bodegaGrid');
+            const filtered = getFilteredProducts();
+            const isAdmin = currentUser?.role === 'admin';
+            
+            document.getElementById('refCount').textContent = products.length;
+            
+            grid.innerHTML = filtered.map(p => {
+                const priceMayor = (p.priceBodega * 1.2).toFixed(2);
+                const priceDetal = (p.priceBodega * 2).toFixed(2);
+                
+                return `
+                    <div class="card-bodega">
+                        <span class="ref-number">REF-${String(p.id).padStart(3, '0')}</span>
+                        <img src="${p.image}" alt="${p.name}">
+                        <h4>${p.name}</h4>
+                        <p class="bodega-desc">${p.description || 'Sin descripción'}</p>
+                        
+                        <div class="price-row">
+                            <span>Bodega:</span>
+                            ${isAdmin ? 
+                                `<input type="number" id="price-${p.id}" value="${p.priceBodega.toFixed(2)}" step="0.01" onchange="updateCalc(${p.id})">` : 
+                                `<strong style="color: var(--danger);">$${p.priceBodega.toFixed(2)}</strong>`
+                            }
+                        </div>
+                        <div class="price-row">
+                            <span>Mayorista (+20%):</span>
+                            <input type="text" class="calculated" id="mayor-${p.id}" value="$${priceMayor}" readonly>
+                        </div>
+                        <div class="price-row">
+                            <span>Detal (+100%):</span>
+                            <input type="text" class="calculated" id="detal-${p.id}" value="$${priceDetal}" readonly>
+                        </div>
+                        
+                        ${isAdmin ? `
+                            <div class="bodega-actions">
+                                <button class="btn btn-success btn-small" onclick="savePrice(${p.id})">💾 Guardar</button>
+                                <button class="btn btn-danger btn-small" onclick="deleteReference(${p.id})">🗑️ Eliminar</button>
+                            </div>
+                        ` : `
+                            <div class="bodega-actions">
+                                <button class="btn btn-primary btn-small" onclick="addToCart(${p.id}, 'bodega')" style="width: 100%;">🛒 Agregar al Carrito</button>
+                            </div>
+                        `}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Sistema de Carrito
+        function addToCart(productId, type) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            const price = type === 'detal' ? product.priceBodega * 2 : 
+                         type === 'mayor' ? product.priceBodega * 1.2 : 
+                         product.priceBodega;
+            
+            const existingItem = cart.find(item => item.id === productId && item.type === type);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    id: productId,
+                    name: product.name,
+                    image: product.image,
+                    price: price,
+                    type: type,
+                    quantity: 1
+                });
+            }
+            
+            updateCartUI();
+            
+            // Animación del icono
+            const cartIcon = document.querySelector('.cart-icon');
+            cartIcon.style.transform = 'scale(1.2)';
+            setTimeout(() => cartIcon.style.transform = 'scale(1)', 200);
+        }
+
+        function updateCartUI() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+            
+            const cartBody = document.getElementById('cartBody');
+            const cartFooter = document.getElementById('cartFooter');
+            
+            if (cart.length === 0) {
+                cartBody.innerHTML = `
+                    <div class="empty-cart">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">🛒</div>
+                        <h3>Tu carrito está vacío</h3>
+                        <p>Agrega productos para comenzar tu compra</p>
+                    </div>
+                `;
+                cartFooter.style.display = 'none';
+                return;
+            }
+            
+            cartBody.innerHTML = cart.map((item, index) => `
+                <div class="cart-item">
+                    <img src="${item.image}" alt="${item.name}">
+                    <div class="cart-item-info">
+                        <div class="cart-item-title">${item.name}</div>
+                        <div style="font-size: 0.8rem; color: #666; text-transform: uppercase;">${item.type}</div>
+                        <div class="cart-item-price">$${item.price.toFixed(2)} c/u</div>
+                        <div class="quantity-control">
+                            <button class="qty-btn" onclick="updateQuantity(${index}, -1)">−</button>
+                            <span style="font-weight: 700; min-width: 30px; text-align: center;">${item.quantity}</span>
+                            <button class="qty-btn" onclick="updateQuantity(${index}, 1)">+</button>
+                            <button onclick="removeFromCart(${index})" style="margin-left: auto; background: none; border: none; color: var(--danger); cursor: pointer; font-size: 1.2rem;">🗑️</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('cartTotal').textContent = '$' + total.toFixed(2);
+            cartFooter.style.display = 'block';
+        }
+
+        function updateQuantity(index, change) {
+            cart[index].quantity += change;
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function checkout() {
+            if (cart.length === 0) return;
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const resumen = cart.map(item => `${item.quantity}x ${item.name} (${item.type}) - $${(item.price * item.quantity).toFixed(2)}`).join('\n');
+            
+            alert(`🛒 RESUMEN DE COMPRA\n\n${resumen}\n\nTOTAL: $${total.toFixed(2)}\n\nEn un sistema real, aquí se redirigiría al proceso de pago.`);
+            
+            cart = [];
+            updateCartUI();
+            toggleCart();
+        }
+
+        // Navegación
+        function switchView(view) {
+            currentView = view;
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            document.getElementById('catalogDetal').style.display = view === 'detal' ? 'grid' : 'none';
+            document.getElementById('catalogMayor').style.display = view === 'mayor' ? 'grid' : 'none';
+            document.getElementById('catalogBodega').style.display = view === 'bodega' ? 'block' : 'none';
+            document.getElementById('adminPanel').style.display = view === 'admin' ? 'block' : 'none';
+            
+            // Mostrar FAB solo si es admin y está en bodega
+            const isAdmin = currentUser?.role === 'admin';
+            document.getElementById('fabAdd').style.display = (view === 'bodega' && isAdmin) ? 'block' : 'none';
+            
+            const indicators = {
+                'detal': '🛍️ Catálogo al Detal',
+                'mayor': '📦 Catálogo Mayorista',
+                'bodega': '⚙️ Gestión de Bodega',
+                'admin': '👑 Panel de Administración'
+            };
+            document.getElementById('viewIndicator').textContent = indicators[view];
+        }
+
+        function filterCategory(cat, btn) {
+            currentCategory = cat;
+            document.querySelectorAll('.tag').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            renderAll();
+        }
+
+        function filterProducts() {
+            renderAll();
+        }
+
+        // Login System
+        function showLogin() {
+            document.getElementById('loginModal').style.display = 'flex';
+        }
+
+        function closeLogin() {
+            document.getElementById('loginModal').style.display = 'none';
+            document.getElementById('sellerUser').value = '';
+            document.getElementById('sellerPass').value = '';
+            document.getElementById('adminPass').value = '';
+        }
+
+        function switchLoginTab(type) {
+            document.querySelectorAll('.login-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.login-form').forEach(f => f.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById(type === 'admin' ? 'loginAdmin' : 'loginSeller').classList.add('active');
+        }
+
+        function login(type) {
+            if (type === 'admin') {
+                const pass = document.getElementById('adminPass').value;
+                if (pass === users.admin.password) {
+                    currentUser = users.admin;
+                    activateSellerMode(true);
+                } else {
+                    alert('Contraseña incorrecta');
+                }
+            } else {
+                const user = document.getElementById('sellerUser').value;
+                const pass = document.getElementById('sellerPass').value;
+                const seller = users.sellers.find(s => s.username === user && s.password === pass);
+                
+                if (seller) {
+                    currentUser = seller;
+                    activateSellerMode(false);
+                } else {
+                    alert('Usuario o contraseña incorrectos');
+                }
+            }
+        }
+
+        function activateSellerMode(isAdmin) {
+            document.body.classList.add('seller-mode');
+            document.getElementById('loginModal').style.display = 'none';
+            document.getElementById('loginBtn').style.display = 'none';
+            document.getElementById('userBadge').textContent = `${currentUser.username} (${isAdmin ? 'Admin' : 'Vendedor'})`;
+            
+            if (isAdmin) {
+                document.querySelector('.admin-only').style.display = 'block';
+            }
+            
+            switchView('detal');
+            renderAll();
+        }
+
+        function logout() {
+            currentUser = null;
+            document.body.classList.remove('seller-mode');
+            document.getElementById('loginBtn').style.display = 'block';
+            document.querySelector('.admin-only').style.display = 'none';
+            document.getElementById('fabAdd').style.display = 'none';
+            
+            switchView('detal');
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector('.nav-btn').classList.add('active');
+        }
+
+        // Gestión de Bodega (Solo Admin)
+        function openAddModal() {
+            if (currentUser?.role !== 'admin') {
+                alert('Solo el administrador puede agregar referencias');
+                return;
+            }
+            document.getElementById('addModal').style.display = 'flex';
+            updateRefPreview();
+        }
+
+        function closeAddModal() {
+            document.getElementById('addModal').style.display = 'none';
+            document.getElementById('refName').value = '';
+            document.getElementById('refImage').value = '';
+            document.getElementById('refDesc').value = '';
+            document.getElementById('refPrice').value = '';
+            updateRefPreview();
+        }
+
+        function updateRefPreview() {
+            const bodega = parseFloat(document.getElementById('refPrice').value) || 0;
+            document.getElementById('prevBodega').textContent = bodega.toFixed(2);
+            document.getElementById('prevMayor').textContent = (bodega * 1.2).toFixed(2);
+            document.getElementById('prevDetal').textContent = (bodega * 2).toFixed(2);
+        }
+
+        function saveNewReference() {
+            const name = document.getElementById('refName').value;
+            const category = document.getElementById('refCategory').value;
+            const image = document.getElementById('refImage').value;
+            const description = document.getElementById('refDesc').value;
+            const price = parseFloat(document.getElementById('refPrice').value);
+
+            if (!name || !image || !price) {
+                alert('Completa los campos obligatorios');
+                return;
+            }
+
+            const newId = products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1;
+            
+            products.push({
+                id: newId,
+                name,
+                category,
+                description,
+                image,
+                priceBodega: price
+            });
+
+            renderAll();
+            closeAddModal();
+            alert('Referencia agregada exitosamente');
+        }
+
+        function updateCalc(id) {
+            const bodega = parseFloat(document.getElementById(`price-${id}`).value) || 0;
+            document.getElementById(`mayor-${id}`).value = '$' + (bodega * 1.2).toFixed(2);
+            document.getElementById(`detal-${id}`).value = '$' + (bodega * 2).toFixed(2);
+        }
+
+        function savePrice(id) {
+            const newPrice = parseFloat(document.getElementById(`price-${id}`).value);
+            const product = products.find(p => p.id === id);
+            if (product) {
+                product.priceBodega = newPrice;
+                renderAll();
+                alert('Precio actualizado');
+            }
+        }
+
+        function deleteReference(id) {
+            if (!confirm('¿Eliminar esta referencia permanentemente?')) return;
+            products = products.filter(p => p.id !== id);
+            renderAll();
+            alert('Referencia eliminada');
+        }
+
+        // Administración
+        function renderSellersList() {
+            const list = document.getElementById('sellersList');
+            list.innerHTML = users.sellers.map((seller, index) => `
+                <div class="user-item">
+                    <div>
+                        <div style="font-weight: 600;">${seller.username}</div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <span class="role-badge role-seller">Vendedor</span>
+                        <button onclick="removeSeller(${index})" style="background: none; border: none; cursor: pointer; font-size: 1.1rem;">🗑️</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addSeller() {
+            const username = document.getElementById('newSellerUser').value.trim();
+            const password = document.getElementById('newSellerPass').value.trim();
+
+            if (!username || !password) {
+                alert('Completa usuario y contraseña');
+                return;
+            }
+
+            if (users.sellers.find(s => s.username === username)) {
+                alert('Usuario ya existe');
+                return;
+            }
+
+            users.sellers.push({ username, password, role: 'seller' });
+            document.getElementById('newSellerUser').value = '';
+            document.getElementById('newSellerPass').value = '';
+            renderSellersList();
+            alert('Vendedor creado');
+        }
+
+        function removeSeller(index) {
+            if (!confirm('¿Eliminar este vendedor?')) return;
+            users.sellers.splice(index, 1);
+            renderSellersList();
+        }
+
+        function changeAdminPass() {
+            const current = document.getElementById('currentAdminPass').value;
+            const newPass = document.getElementById('newAdminPass').value;
+            const confirm = document.getElementById('confirmAdminPass').value;
+
+            if (current !== users.admin.password) {
+                alert('Contraseña actual incorrecta');
+                return;
+            }
+
+            if (newPass !== confirm) {
+                alert('Las contraseñas no coinciden');
+                return;
+            }
+
+            if (newPass.length < 4) {
+                alert('Mínimo 4 caracteres');
+                return;
+            }
+
+            users.admin.password = newPass;
+            document.getElementById('currentAdminPass').value = '';
+            document.getElementById('newAdminPass').value = '';
+            document.getElementById('confirmAdminPass').value = '';
+            alert('Contraseña actualizada');
+        }
+
+        // Cerrar modales al hacer clic fuera
+        window.onclick = function(e) {
+            if (e.target.classList.contains('modal-overlay')) {
+                e.target.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
